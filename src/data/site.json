@@ -48,14 +48,14 @@
     "en": {
       "currency": "USD",
       "locale": "en-US",
-      "perMillionVnd": 38,
+      "perMillionVnd": 38.5,
       "estimateLabel": "Approximately",
       "linkLabel": "View the current rate on XE"
     },
     "ko": {
       "currency": "KRW",
       "locale": "ko-KR",
-      "perMillionVnd": 55000,
+      "perMillionVnd": 51500,
       "estimateLabel": "약",
       "linkLabel": "XE에서 현재 환율 확인"
     },

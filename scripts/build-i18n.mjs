@@ -157,6 +157,15 @@ function applyLocaleReplacements(html, locale) {
   return `${translatedHtml}${scriptHtml}`;
 }
 
+function addLocalizedRegistryParagraph(html, locale) {
+  if (!locale.registryExtraParagraphHtml) return html;
+
+  return html.replace(
+    /(<section id="registry"[\s\S]*?)(\n      <\/div>\n    <\/section>)/,
+    `$1\n\n        <p>${locale.registryExtraParagraphHtml}</p>$2`
+  );
+}
+
 function polishLocalizedHtml(html, languageCode) {
   if (languageCode !== 'zh-Hans') {
     return html;
@@ -174,12 +183,13 @@ function polishLocalizedHtml(html, languageCode) {
 function addRoomPriceEstimates(html, languageCode) {
   const estimate = localizedValue(site.exchangeEstimates, languageCode);
   const formatter = new Intl.NumberFormat(estimate.locale, {
-    maximumFractionDigits: 0
+    minimumFractionDigits: estimate.currency === 'USD' ? 2 : 0,
+    maximumFractionDigits: estimate.currency === 'USD' ? 2 : 0
   });
 
   return html.replace(/<b>VND ([\d,]+)<\/b>/g, (match, formattedVnd) => {
     const vnd = Number(formattedVnd.replaceAll(',', ''));
-    const converted = Math.round((vnd / 1000000) * estimate.perMillionVnd);
+    const converted = (vnd / 1000000) * estimate.perMillionVnd;
     const xeUrl = `https://www.xe.com/currencyconverter/convert/?Amount=${vnd}&From=VND&To=${estimate.currency}`;
     const convertedLabel = `${estimate.estimateLabel} ${estimate.currency} ${formatter.format(converted)}`;
 
@@ -212,6 +222,7 @@ function buildPage(language) {
   html = replaceLanguageSpecificUrls(html, language.code);
   html = applyLanguageSpecificContentRules(html, language.code);
   html = applyLocaleReplacements(html, locale);
+  html = addLocalizedRegistryParagraph(html, locale);
   html = polishLocalizedHtml(html, language.code);
   html = addRoomPriceEstimates(html, language.code);
 
