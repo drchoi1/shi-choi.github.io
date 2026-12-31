@@ -56,11 +56,10 @@ function replaceNav(html, locale) {
 
   return html
     .replace(/<li><a href="#home">[\s\S]*?<\/a><\/li>/, `<li><a href="#home">${escapeHtml(nav.home)}</a></li>`)
-    .replace(/<li><a href="#story">[\s\S]*?<\/a><\/li>/, `<li><a href="#story">${escapeHtml(nav.story)}</a></li>`)
-    .replace(/<li><a href="#rsvp">[\s\S]*?<\/a><\/li>/, `<li><a href="#rsvp">${escapeHtml(nav.rsvp)}</a></li>`)
-    .replace(/<li><a href="#hotel">[\s\S]*?<\/a><\/li>/, `<li><a href="#hotel">${escapeHtml(nav.hotel)}<span class="sidebar-link-subtitle">${escapeHtml(nav.hotelSubtitle)}</span></a></li>`)
+    .replace(/<li><a href="#registry">[\s\S]*?<\/a><\/li>/, `<li><a href="#registry">${escapeHtml(nav.registry)}</a></li>`)
     .replace(/<li><a href="#directions">[\s\S]*?<\/a><\/li>/, `<li><a href="#directions">${escapeHtml(nav.directions)}</a></li>`)
-    .replace(/<li><a href="#registry">[\s\S]*?<\/a><\/li>/, `<li><a href="#registry">${escapeHtml(nav.registry)}</a></li>`);
+    .replace(/<li><a href="#hotel">[\s\S]*?<\/a><\/li>/, `<li><a href="#hotel">${escapeHtml(nav.hotel)}<span class="sidebar-link-subtitle">${escapeHtml(nav.hotelSubtitle)}</span></a></li>`)
+    .replace(/<li><a href="#story">[\s\S]*?<\/a><\/li>/, `<li><a href="#story">${escapeHtml(nav.story)}</a></li>`);
 }
 
 function replaceSectionHeadings(html, locale) {
@@ -68,7 +67,6 @@ function replaceSectionHeadings(html, locale) {
 
   return html
     .replace(/(<section id="story"[\s\S]*?<div class="inner">\n\s*)<h2>[\s\S]*?<\/h2>/, `$1<h2>${escapeHtml(sections.story)}</h2>`)
-    .replace(/(<section id="rsvp"[\s\S]*?<div class="inner">\n\s*)<h2>[\s\S]*?<\/h2>/, `$1<h2>${escapeHtml(sections.rsvp)}</h2>`)
     .replace(/(<section id="hotel"[\s\S]*?<div class="inner">\n\s*)<h2>[\s\S]*?<\/h2>/, `$1<h2>${escapeHtml(sections.hotel)}</h2>`)
     .replace(/(<section id="directions"[\s\S]*?<div class="inner">\n\s*)<h2>[\s\S]*?<\/h2>/, `$1<h2>${escapeHtml(sections.directions)}</h2>`)
     .replace(/(<section id="registry"[\s\S]*?<div class="inner">\n\s*)<h2>[\s\S]*?<\/h2>/, `$1<h2>${escapeHtml(sections.registry)}</h2>`);
@@ -82,12 +80,10 @@ function replaceLanguageSpecificUrls(html, languageCode) {
   const homeImageUrl = localizedValue(site.media.homeImageUrl, languageCode);
   const homeImageAlt = localizedValue(site.media.homeImageAlt, languageCode);
   const videoEmbedUrl = localizedValue(site.media.videoEmbedUrl, languageCode);
-  const rsvpUrl = localizedValue(site.forms.rsvpUrl, languageCode);
 
   return html
     .replace(/(<img class="save-the-date-image" src=")[^"]+(" alt=")[^"]+/, `$1${homeImageUrl}$2${escapeHtml(homeImageAlt)}`)
-    .replace(/https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+/g, videoEmbedUrl)
-    .replace(/(src|data-deferred-src)="https:\/\/forms\.office\.com\/r\/[^"]+"/, `data-deferred-src="${rsvpUrl}"`);
+    .replace(/https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+/g, videoEmbedUrl);
 }
 
 function applyLanguageSpecificContentRules(html, languageCode) {

@@ -3,17 +3,15 @@
     "title": "Calvin & Hee Joong"
   },
   "nav": {
-    "home": "Homepage",
-    "story": "Our story",
-    "rsvp": "RSVP",
-    "hotel": "Mia Nha Trang",
+    "home": "Home",
+    "story": "Our Story",
+    "hotel": "MIA Nha Trang",
     "hotelSubtitle": "(hotel booking)",
     "directions": "How to get here",
     "registry": "Registry"
   },
   "sections": {
     "story": "Our story",
-    "rsvp": "RSVP",
     "hotel": "Hotel booking",
     "directions": "How to get here",
     "registry": "Registry"

@@ -4655,18 +4655,6 @@ input, select, textarea {
 		color: #3A2A20 !important;
 	}
 
-	body.wedding-page .rsvp-form {
-		margin-top: 2em;
-	}
-
-	body.wedding-page .rsvp-form iframe {
-		background: white;
-		border: none;
-		border-radius: 12px;
-		min-height: 1000px;
-		width: 100%;
-	}
-
 	body.wedding-page .booking-note {
 		background: rgba(243, 238, 230, 0.72);
 		border: 1px solid var(--sage);
@@ -5132,11 +5120,6 @@ input, select, textarea {
 
 		body.wedding-page .timeline-minor img {
 			max-width: 100%;
-		}
-
-		body.wedding-page .rsvp-form iframe {
-			height: 640px;
-			min-height: 640px;
 		}
 
 	}
